@@ -1,3 +1,5 @@
+library(here)
+library(readr)
 library (dplyr)
 library(DBI)
 library(RPostgres)
@@ -6,8 +8,14 @@ library(RPostgres)
 cores <- read_csv(
   here("Data", "core_inventory_updated20261115.csv")
 )
-# check for 817 cores
+# 817 cores
 nrow(cores)
+
+# examine trees with no core
+no_core <- cores %>% filter(core_present == FALSE)
+
+# filter out the trees that were cored
+cored <- cores %>%  filter(core_present == TRUE)
 
 # check for repeated Tucson IDs
 cores %>%
